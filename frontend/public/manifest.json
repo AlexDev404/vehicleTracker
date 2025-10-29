@@ -1,0 +1,20 @@
+{
+  "short_name": "Ride Ya",
+  "name": "Ride Ya Tracker",
+  "icons": [
+    {
+      "src": "logo_trans.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo_trans.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#3737FF",
+  "background_color": "#f9fafb"
+}

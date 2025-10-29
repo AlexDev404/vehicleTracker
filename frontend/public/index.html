@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#3737FF" />
+  <meta name="description" content="Real-time GPS vehicle tracking with route subscriptions and advertisements" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ride Ya" />
+
+  <style>
+    /* 1. By default, only show the logo (hide the <p>) */
+    #mld-badge p {
+      display: none;
+    }
+
+    /* 2. Constrain the badge to logo-size, and animate width */
+    #mld-badge {
+      overflow: hidden;
+      inline-size: 40px;
+      /* logo (20px) + left/right padding (6px×2) + margin on img */
+      transition: width 0.3s ease;
+    }
+
+    /* 3. On hover, show the text and let it expand */
+    #mld-badge:hover,
+    #mld-badge.expanded {
+      inline-size: auto;
+    }
+
+    #mld-badge:hover p,
+    #mld-badge.expanded p {
+      display: inline-block;
+    }
+  </style>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+  <!-- Favicons -->
+  <link rel="icon" href="%PUBLIC_URL%/logo_trans.png" type="image/png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/logo_trans.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/logo_trans.png" />
+  <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo_trans.png" />
+
+  <title>Ride Ya Tracker - Real-time GPS Tracking</title>
+</head>
+
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root"></div>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("%PUBLIC_URL%/sw.js")
+          .catch((registrationError) => {
+            console.log("SW registration failed: ", registrationError);
+          });
+      });
+    }
+  </script>
+
+  <a id="mld-badge" target="_blank" href="https://mark-dev.com" style="
+        display: flex;
+        align-items: center;
+        position: fixed;
+    inset-block-end: 20px;
+    inset-inline-end: 20px;
+        text-decoration: none;
+        padding: 6px 10px;
+        z-index: 9999;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        border-radius: 8px;
+        background-color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      ">
+    <div style="display: flex; flex-direction: row; align-items: center">
+      <img style="inline-size: 20px; block-size: 20px; margin-inline-end: 8px"
+        src="https://mark-dev.com/wp-content/uploads/2023/06/cropped-Logo-32x32.png" alt="Mark Dev" />
+      <p style="
+            color: #000000;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
+              Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif !important;
+            font-size: 12px !important;
+            align-items: center;
+            margin-block-end: 0;
+          ">
+        Made with ❤️
+      </p>
+    </div>
+  </a>
+</body>
+
+</html>

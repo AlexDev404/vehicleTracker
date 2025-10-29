@@ -19,14 +19,32 @@ import L from 'leaflet';
 // ============================================================================
 
 // Backend API configuration from environment variables
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const sanitizeUrl = (url) => {
+  if (!url) {
+    return '';
+  }
 
-// console.log('BACKEND_URL:', BACKEND_URL);
-// console.log('API:', API);
+  return url.trim().replace(/\/+$/, '');
+};
+
+const fallbackOrigin = (() => {
+  if (typeof window !== 'undefined' && window.location?.origin) {
+    return window.location.origin;
+  }
+  return '';
+})();
+
+const envBackendUrl = sanitizeUrl(process.env.REACT_APP_BACKEND_URL);
+const BACKEND_URL = envBackendUrl || sanitizeUrl(fallbackOrigin);
+
+if (!BACKEND_URL) {
+  console.warn('[config] REACT_APP_BACKEND_URL is not set. Falling back to relative API routes.');
+}
+
+const API = BACKEND_URL ? `${BACKEND_URL}/api` : '/api';
 
 // WebSocket URL for real-time updates
-const WS_URL = BACKEND_URL.replace('http', 'ws');
+const WS_URL = BACKEND_URL ? BACKEND_URL.replace(/^http/, 'ws') : '';
 
 // ============================================================================
 // CUSTOM ICON CREATORS
@@ -62,19 +80,19 @@ const createEmojiIcon = (emoji, size = [32, 32], isSelected = false, color = '#f
 
   return L.divIcon({
     html: `<div style="
-      width: ${size[0]}px;
-      height: ${size[1]}px;
+      inline-size: ${size[0]}px;
+      block-size: ${size[1]}px;
       position: relative;
       ${isSelected ? 'animation: selectedPulse 1.5s infinite;' : ''}
     ">
       ${showDirection ? `
         <div style="
           position: absolute;
-          left: 50%;
-          top: 50%;
+          inset-inline-start: 50%;
+          inset-block-start: 50%;
           transform: translate(-50%, -50%) translate(${arrowX}px, ${arrowY}px);
-          width: 20px;
-          height: 20px;
+          inline-size: 20px;
+          block-size: 20px;
           z-index: 10;
         ">
           <svg width="20" height="20" viewBox="0 0 16 16" style="transform: rotate(${rotation}deg); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));">
@@ -86,8 +104,8 @@ const createEmojiIcon = (emoji, size = [32, 32], isSelected = false, color = '#f
         font-size: ${size[0] * 0.6}px;
         text-align: center;
         line-height: ${size[1]}px;
-        width: ${size[0]}px;
-        height: ${size[1]}px;
+        inline-size: ${size[0]}px;
+        block-size: ${size[1]}px;
         border-radius: 50%;
         background: ${backgroundColor};
         border: 3px solid ${borderColor};
@@ -120,8 +138,8 @@ const createUserLocationIcon = () => {
       font-size: 20px;
       text-align: center;
       line-height: 32px;
-      width: 32px;
-      height: 32px;
+      inline-size: 32px;
+      block-size: 32px;
       border-radius: 50%;
       background: #3b82f6;
       border: 3px solid #1d4ed8;
@@ -523,12 +541,8 @@ const getCurrentLocation = () => {
 
 // Export utility functions and constants
 export {
-  API,
-  APP_CONSTANTS,
-  BELIZE_TOWNS,
+  API, APP_CONSTANTS, BACKEND_URL, BELIZE_TOWNS,
   getCurrentLocation,
-  getTimeSinceUpdate,
-  getVehicleMarkerIcon,
-  getUserLocationIcon,
-  MARKERS
+  getTimeSinceUpdate, getUserLocationIcon, getVehicleMarkerIcon, MARKERS,
+  WS_URL
 };

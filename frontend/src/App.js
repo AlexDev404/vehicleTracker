@@ -48,17 +48,16 @@
  * - AdminPanel: Complete admin management interface
  */
 
-import React, { useState } from 'react';
-import './App.css';
+import { useState } from 'react';
 
 // Context providers
-import { AuthProvider, AdminAuthProvider } from './contexts/AuthContext';
+import { AdminAuthProvider, AuthProvider } from './contexts/AuthContext';
 
 // Components
-import OfflineBanner from './components/shared/OfflineBanner';
-import AppRouter from './components/router/AppRouter';
-import OAuthCallback from './components/Auth/OAuthCallback';
 import EmailVerification from './components/Auth/EmailVerification';
+import OAuthCallback from './components/Auth/OAuthCallback';
+import AppRouter from './components/router/AppRouter';
+import OfflineBanner from './components/shared/OfflineBanner';
 
 
 
